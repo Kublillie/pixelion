@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>픽셀리온 PIXELION · 진짜마케팅</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'SUIT';font-weight:100 900;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUITVariable.woff2') format('woff2-variations');}
+@font-face{font-family:'GmarketSans';font-weight:300;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');}
+@font-face{font-family:'GmarketSans';font-weight:500;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');}
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');}
+
+:root {
+  --bg:#07070C; --bg2:#10101C; --text:#F3F1FF; --muted:rgba(243,241,255,.56);
+  --panel:rgba(255,255,255,.045); --panel-strong:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.18);
+  --accent:#7C5CFF; --accent2:#22D3EE;
+  --accent-grad:linear-gradient(120deg,#7C5CFF,#22D3EE);
+  --r-lg:24px; --r-md:16px; --r-sm:10px;
+  --font-kr:'SUIT','Pretendard',sans-serif;
+  --font-disp:'Clash Display','SUIT',sans-serif;
+  --font-label:'Space Grotesk','SUIT',sans-serif;
+  --blob-op:.55; --grain-op:.06; --card-glow:64px;
+  --headline-glow:0 0 40px color-mix(in srgb,#7C5CFF 45%,transparent);
+  --chip-bg:rgba(255,255,255,.05);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes floatb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-36px) scale(1.08)}}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:10px}
+button{cursor:pointer;}
+
+@media(max-width:640px){
+  #main-nav a:not(.cta-btn){display:none;}
+  #hero-area{height:320px!important;}
+}
+</style>
+</head>
+<body>
+<div id="root" style="position:relative;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font-kr);overflow-x:hidden;">
+
+<!-- ── Background ── -->
+<div style="position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;">
+  <div id="blob1" style="position:absolute;top:-12%;left:8%;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle at center,var(--accent),transparent 62%);filter:blur(90px);opacity:var(--blob-op);animation:floatb 16s ease-in-out infinite;"></div>
+  <div id="blob2" style="position:absolute;top:18%;right:2%;width:40vw;height:40vw;border-radius:50%;background:radial-gradient(circle at center,var(--accent2),transparent 62%);filter:blur(100px);opacity:var(--blob-op);animation:floatb 22s ease-in-out infinite reverse;"></div>
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.4;"></div>
+  <div style="position:absolute;inset:0;opacity:var(--grain-op);mix-blend-mode:overlay;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+</div>
+
+<!-- ── Header ── -->
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(20px,5vw,64px);backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--border);">
+  <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);">
+    <span style="display:grid;grid-template-columns:repeat(3,5px);grid-auto-rows:5px;gap:2px;">
+      <span style="background:var(--accent);"></span><span style="background:var(--accent);"></span><span style="background:transparent;"></span>
+      <span style="background:transparent;"></span><span style="background:var(--accent2);"></span><span style="background:var(--accent);"></span>
+      <span style="background:var(--accent);"></span><span style="background:transparent;"></span><span style="background:var(--accent2);"></span>
+    </span>
+    <span style="display:flex;flex-direction:column;line-height:1;">
+      <span style="font-family:var(--font-disp);font-weight:700;font-size:20px;letter-spacing:.01em;">픽셀리온</span>
+      <span style="font-family:var(--font-label);font-size:9px;letter-spacing:.34em;color:var(--muted);margin-top:3px;">PIXELION · 진짜마케팅</span>
+    </span>
+  </a>
+  <nav id="main-nav" style="display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);">
+    <a href="#medialist" style="text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;">매체</a>
+    <a href="#strength" style="text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;">역량</a>
+    <a href="#results" style="text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;">성과</a>
+    <a href="#process" style="text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;">프로세스</a>
+    <a class="cta-btn" href="https://pf.kakao.com/_kXxmQn" target="_blank" rel="noopener" style="text-decoration:none;padding:10px 20px;border-radius:999px;background:var(--accent-grad);color:#0a0a12;font-weight:700;font-size:13px;box-shadow:var(--headline-glow);">카카오 상담 →</a>
+  </nav>
+</header>
+
+<!-- ── Hero ── -->
+<section id="top" style="position:relative;z-index:1;padding:clamp(120px,16vh,180px) clamp(20px,5vw,64px) 40px;text-align:center;">
+  <div style="display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-family:var(--font-label);font-size:11px;letter-spacing:.22em;color:var(--muted);margin-bottom:28px;">
+    <span style="width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);"></span>
+    PERFORMANCE MARKETING GUILD
+  </div>
+  <h1 style="margin:0 auto;max-width:18ch;font-family:var(--font-kr);font-weight:800;font-size:clamp(34px,6.2vw,76px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;">
+    <span style="color:var(--text);"> </span><span style="color:var(--accent);text-shadow:var(--headline-glow);">구조</span><span style="color:var(--text);">부터 만드는 풀퍼널 마케팅</span>
+  </h1>
+  <p style="margin:24px auto 0;max-width:46ch;font-size:clamp(15px,1.6vw,19px);line-height:1.6;color:var(--muted);">
+    월 광고비 <b style="color:var(--text);">3억+</b> 를 운영해온 7년차 대행사 마케터가<br>네이버·메타·구글 등 매체 구조와 전환 퍼널을 함께 설계합니다.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px;">
+    <a href="https://pf.kakao.com/_kXxmQn" target="_blank" rel="noopener" style="text-decoration:none;padding:15px 30px;border-radius:999px;background:var(--accent-grad);color:#0a0a12;font-weight:700;font-size:15px;box-shadow:var(--headline-glow);">카카오톡으로 상담받기</a>
+    <a href="#results" style="text-decoration:none;padding:15px 30px;border-radius:999px;border:1px solid var(--border-strong);color:var(--text);font-weight:600;font-size:15px;background:var(--panel);">성과 사례 보기</a>
+  </div>
+
+  <div id="hero-area" style="position:relative;max-width:1260px;margin:52px auto 0;height:clamp(440px,54vw,620px);perspective:1900px;">
+    <div style="position:absolute;left:50%;bottom:6%;width:62%;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 40%,transparent),transparent 70%);filter:blur(26px);opacity:var(--blob-op);"></div>
+    <div id="carousel" style="position:absolute;inset:0;transform-style:preserve-3d;"></div>
+    <button id="btn-prev" aria-label="prev" style="position:absolute;left:0;top:42%;z-index:300;width:48px;height:48px;border-radius:50%;border:1px solid var(--border-strong);background:var(--panel-strong);color:var(--text);font-size:18px;backdrop-filter:blur(8px);">‹</button>
+    <button id="btn-next" aria-label="next" style="position:absolute;right:0;top:42%;z-index:300;width:48px;height:48px;border-radius:50%;border:1px solid var(--border-strong);background:var(--panel-strong);color:var(--text);font-size:18px;backdrop-filter:blur(8px);">›</button>
+  </div>
+  <div style="margin-top:14px;font-family:var(--font-label);font-size:11px;letter-spacing:.18em;color:var(--muted);">← 마우스를 움직여 매체를 넘겨보세요 →</div>
+</section>
+
+<!-- ── Marquee ── -->
+<div id="media" style="position:relative;z-index:1;margin-top:30px;padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;background:var(--panel);">
+  <div style="display:flex;width:max-content;animation:marquee 38s linear infinite;gap:0;">
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">NAVER<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">KAKAO<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">GOOGLE<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">META<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">TikTok<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">YouTube<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">LinkedIn<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">당근<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">토스애즈<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Criteo<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Dable<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Taboola<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">WiderPlanet<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Mobon<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">GA4<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Looker Studio<span style="color:var(--accent);">✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">NAVER<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">KAKAO<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">GOOGLE<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">META<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">TikTok<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">YouTube<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">LinkedIn<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">당근<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">토스애즈<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Criteo<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Dable<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Taboola<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">WiderPlanet<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Mobon<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">GA4<span style="color:var(--accent);">✦</span></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-family:var(--font-disp);font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap;">Looker Studio<span style="color:var(--accent);">✦</span></span>
+  </div>
+</div>
+
+<!-- ── Stats ── -->
+<section style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,5vw,40px) 0;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:clamp(16px,2.4vw,28px);">
+    <div style="padding:26px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:flex;align-items:baseline;gap:4px;">
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1;background:linear-gradient(120deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">7</span>
+        <span style="font-weight:700;font-size:20px;color:var(--accent);">년차</span>
+      </div>
+      <div style="margin-top:12px;font-size:14px;color:var(--muted);">광고 운영 경력</div>
+    </div>
+    <div style="padding:26px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:flex;align-items:baseline;gap:4px;">
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1;background:linear-gradient(120deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">3</span>
+        <span style="font-weight:700;font-size:20px;color:var(--accent);">억+</span>
+      </div>
+      <div style="margin-top:12px;font-size:14px;color:var(--muted);">월 운영 광고비</div>
+    </div>
+    <div style="padding:26px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:flex;align-items:baseline;gap:4px;">
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1;background:linear-gradient(120deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">1,000</span>
+        <span style="font-weight:700;font-size:20px;color:var(--accent);">+</span>
+      </div>
+      <div style="margin-top:12px;font-size:14px;color:var(--muted);">누적 운영 브랜드</div>
+    </div>
+    <div style="padding:26px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:flex;align-items:baseline;gap:4px;">
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1;background:linear-gradient(120deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">30</span>
+        <span style="font-weight:700;font-size:20px;color:var(--accent);">+</span>
+      </div>
+      <div style="margin-top:12px;font-size:14px;color:var(--muted);">운영 가능 매체</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Showreel ── -->
+<section id="showreel" style="position:relative;z-index:1;padding:clamp(72px,10vw,120px) clamp(20px,5vw,64px);">
+  <div style="max-width:960px;margin:0 auto;text-align:center;">
+    <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.24em;color:var(--accent);margin-bottom:14px;">SHOWREEL</div>
+    <h2 style="margin:0 0 32px;font-family:var(--font-disp);font-weight:700;font-size:clamp(22px,3.4vw,40px);letter-spacing:.08em;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;">PRODUCTION SHOWREEL</h2>
+    <div style="position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border-strong);box-shadow:0 0 80px color-mix(in srgb,var(--accent) 22%,transparent),0 0 40px color-mix(in srgb,var(--accent2) 14%,transparent);background:var(--bg2);">
+      <video autoplay muted loop playsinline style="width:100%;display:block;border-radius:var(--r-lg);">
+        <source src="assets/video/showreel.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p style="margin:18px 0 0;font-size:14px;color:var(--muted);letter-spacing:.06em;">브랜드 영상 제작 · 제품 촬영 · 모션 그래픽</p>
+  </div>
+</section>
+
+<!-- ── Strength / Core Capability ── -->
+<section id="strength" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,5vw,40px) 0;">
+  <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.24em;color:var(--accent);margin-bottom:14px;">CORE CAPABILITY</div>
+  <h2 style="margin:0 0 8px;font-family:var(--font-kr);font-weight:800;font-size:clamp(28px,4.4vw,52px);line-height:1.12;letter-spacing:-.02em;">매체는 나열보다 <span style="color:var(--accent);">설계</span>입니다</h2>
+  <p style="margin:0 0 40px;max-width:48ch;color:var(--muted);font-size:16px;line-height:1.6;">데이터 기반으로 각 매체의 역할을 정교하게 나누고, 하나의 전환 퍼널로 작동시킵니다.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.8vw,20px);">
+    <div style="position:relative;padding:30px 26px 34px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;">
+        <span style="font-family:var(--font-label);font-weight:600;font-size:13px;letter-spacing:.18em;color:var(--accent);">DATA</span>
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:34px;color:var(--border-strong);">01</span>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:21px;font-weight:700;">데이터 분석</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6;">데이터 기반 인사이트로 성과의 원인을 정확히 진단합니다.</p>
+    </div>
+    <div style="position:relative;padding:30px 26px 34px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;">
+        <span style="font-family:var(--font-label);font-weight:600;font-size:13px;letter-spacing:.18em;color:var(--accent);">OPTIMIZE</span>
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:34px;color:var(--border-strong);">02</span>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:21px;font-weight:700;">광고 개선</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6;">소재·타겟·랜딩을 최적화해 전환율을 극대화합니다.</p>
+    </div>
+    <div style="position:relative;padding:30px 26px 34px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;">
+        <span style="font-family:var(--font-label);font-weight:600;font-size:13px;letter-spacing:.18em;color:var(--accent);">FUNNEL</span>
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:34px;color:var(--border-strong);">03</span>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:21px;font-weight:700;">퍼널 구조 설계</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6;">고객 여정을 기반으로 전환 퍼널을 설계합니다.</p>
+    </div>
+    <div style="position:relative;padding:30px 26px 34px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;">
+        <span style="font-family:var(--font-label);font-weight:600;font-size:13px;letter-spacing:.18em;color:var(--accent);">MEDIA MIX</span>
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:34px;color:var(--border-strong);">04</span>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:21px;font-weight:700;">매체별 역할 설계</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6;">각 매체의 강점을 살려 역할을 분담하고 시너지를 만듭니다.</p>
+    </div>
+    <div style="position:relative;padding:30px 26px 34px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;">
+        <span style="font-family:var(--font-label);font-weight:600;font-size:13px;letter-spacing:.18em;color:var(--accent);">AI</span>
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:34px;color:var(--border-strong);">05</span>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:21px;font-weight:700;">AI 배너·자동화</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6;">AI 소재 제작과 자동화로 운영 효율을 끌어올립니다.</p>
+    </div>
+    <div style="position:relative;padding:30px 26px 34px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;">
+        <span style="font-family:var(--font-label);font-weight:600;font-size:13px;letter-spacing:.18em;color:var(--accent);">REPORT</span>
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:34px;color:var(--border-strong);">06</span>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:21px;font-weight:700;">GA4·Looker 리포팅</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6;">맞춤 대시보드로 성과를 한눈에 가시화합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Results ── -->
+<section id="results" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,5vw,40px) 0;">
+  <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.24em;color:var(--accent);margin-bottom:14px;">REAL PERFORMANCE</div>
+  <h2 style="margin:0 0 40px;font-family:var(--font-kr);font-weight:800;font-size:clamp(28px,4.4vw,52px);line-height:1.12;letter-spacing:-.02em;">숫자로 증명된 <span style="color:var(--accent);">성과</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(16px,2vw,24px);">
+    <!-- NAVER -->
+    <div style="display:flex;flex-direction:column;padding:28px 26px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px;">
+        <span style="width:10px;height:10px;border-radius:3px;background:var(--accent);"></span>
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:18px;">NAVER</span>
+        <span style="margin-left:auto;font-size:12px;color:var(--muted);">광고 개선 사례</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;color:var(--muted);min-width:64px;">노출</span>
+          <span style="font-size:14px;color:var(--muted);">1,617</span>
+          <span style="color:var(--accent);">→</span>
+          <span style="font-family:var(--font-disp);font-weight:700;font-size:22px;">9,608</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;color:var(--muted);min-width:64px;">전환</span>
+          <span style="font-size:14px;color:var(--muted);">2건</span>
+          <span style="color:var(--accent);">→</span>
+          <span style="font-family:var(--font-disp);font-weight:700;font-size:22px;">127건</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;color:var(--muted);min-width:64px;">ROAS</span>
+          <span style="font-size:14px;color:var(--muted);">226%</span>
+          <span style="color:var(--accent);">→</span>
+          <span style="font-family:var(--font-disp);font-weight:700;font-size:22px;">563%</span>
+        </div>
+      </div>
+      <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;font-weight:600;color:var(--accent);">전환 63배 ↑ · ROAS 2.49배 개선</div>
+    </div>
+    <!-- GOOGLE -->
+    <div style="display:flex;flex-direction:column;padding:28px 26px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px;">
+        <span style="width:10px;height:10px;border-radius:3px;background:var(--accent);"></span>
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:18px;">GOOGLE</span>
+        <span style="margin-left:auto;font-size:12px;color:var(--muted);">성장 사례</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;color:var(--muted);min-width:64px;">월 전환</span>
+          <span style="font-size:14px;color:var(--muted);">21</span>
+          <span style="color:var(--accent);">→</span>
+          <span style="font-family:var(--font-disp);font-weight:700;font-size:22px;">273</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;color:var(--muted);min-width:64px;">전환가치</span>
+          <span style="font-size:14px;color:var(--muted);">₩0.7M</span>
+          <span style="color:var(--accent);">→</span>
+          <span style="font-family:var(--font-disp);font-weight:700;font-size:22px;">₩7.1M</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;color:var(--muted);min-width:64px;">기간</span>
+          <span style="font-size:14px;color:var(--muted);">22.08</span>
+          <span style="color:var(--accent);">→</span>
+          <span style="font-family:var(--font-disp);font-weight:700;font-size:22px;">22.10</span>
+        </div>
+      </div>
+      <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;font-weight:600;color:var(--accent);">전환 13배 ↑ · 전환가치 9.7배 성장</div>
+    </div>
+    <!-- META -->
+    <div style="display:flex;flex-direction:column;padding:28px 26px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px;">
+        <span style="width:10px;height:10px;border-radius:3px;background:var(--accent);"></span>
+        <span style="font-family:var(--font-disp);font-weight:700;font-size:18px;">META</span>
+        <span style="margin-left:auto;font-size:12px;color:var(--muted);">전환 캠페인</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;color:var(--muted);min-width:64px;">구매</span>
+          <span style="font-size:14px;color:var(--muted);">—</span>
+          <span style="color:var(--accent);">→</span>
+          <span style="font-family:var(--font-disp);font-weight:700;font-size:22px;">469건</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;color:var(--muted);min-width:64px;">전환값</span>
+          <span style="font-size:14px;color:var(--muted);">—</span>
+          <span style="color:var(--accent);">→</span>
+          <span style="font-family:var(--font-disp);font-weight:700;font-size:22px;">₩21.7M</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;color:var(--muted);min-width:64px;">ROAS</span>
+          <span style="font-size:14px;color:var(--muted);">—</span>
+          <span style="color:var(--accent);">→</span>
+          <span style="font-family:var(--font-disp);font-weight:700;font-size:22px;">1.63</span>
+        </div>
+      </div>
+      <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;font-weight:600;color:var(--accent);">클릭 20,840 · CTR 2.13% · 안정적 수익성</div>
+    </div>
+  </div>
+  <p style="margin:20px 0 0;font-size:12px;color:var(--muted);">* 실제 운영 데이터 기반 · 일부 정보는 가공/익명 처리되었습니다.</p>
+</section>
+
+<!-- ── Funnel Design ── -->
+<section style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,5vw,40px) 0;">
+  <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.24em;color:var(--accent);margin-bottom:14px;">FUNNEL DESIGN</div>
+  <h2 style="margin:0 0 40px;font-family:var(--font-kr);font-weight:800;font-size:clamp(28px,4.4vw,52px);line-height:1.12;letter-spacing:-.02em;">매체별 역할을 하나의 <span style="color:var(--accent);">퍼널</span>로</h2>
+  <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;">
+    <div style="flex:1;min-width:160px;padding:24px 20px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:14px;">ATTRACT</div>
+      <div style="font-size:19px;font-weight:700;margin-bottom:6px;">관심 유입</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">타깃 기반 신규 유입</div>
+    </div>
+    <div style="flex:1;min-width:160px;padding:24px 20px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:14px;">CATCH</div>
+      <div style="font-size:19px;font-weight:700;margin-bottom:6px;">검색 포착</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">고의도 수요 확보</div>
+    </div>
+    <div style="flex:1;min-width:160px;padding:24px 20px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:14px;">BRAND</div>
+      <div style="font-size:19px;font-weight:700;margin-bottom:6px;">브랜딩 확산</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">영상·디스플레이 인지도</div>
+    </div>
+    <div style="flex:1;min-width:160px;padding:24px 20px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:14px;">RETARGET</div>
+      <div style="font-size:19px;font-weight:700;margin-bottom:6px;">리타겟팅</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">이탈 유저 재유입</div>
+    </div>
+    <div style="flex:1;min-width:160px;padding:24px 20px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:14px;">COMMERCE</div>
+      <div style="font-size:19px;font-weight:700;margin-bottom:6px;">커머스 확장</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">쇼핑·마켓플레이스 전환</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;display:flex;align-items:stretch;gap:0;">
+    <div aria-hidden="true" style="flex:1;height:26px;border-left:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0 0 14px 14px;"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2.4vw,30px);align-items:center;margin-top:18px;padding:22px clamp(18px,2.4vw,28px);border:1px solid var(--border);border-radius:var(--r-md);background:linear-gradient(120deg,color-mix(in srgb,var(--accent2) 13%,transparent),var(--panel));">
+    <div style="display:flex;flex-direction:column;gap:4px;padding-right:clamp(16px,2.4vw,28px);border-right:1px solid var(--border);">
+      <span style="font-family:var(--font-label);font-size:11px;letter-spacing:.18em;color:var(--accent2);">EXECUTION SUPPORT</span>
+      <span style="font-size:20px;font-weight:800;">실행사 보조</span>
+      <span style="font-size:12px;color:var(--muted);max-width:16ch;line-height:1.45;">퍼널 각 단계를 실행 단으로 뒷받침</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:14px;font-weight:600;white-space:nowrap;">카페 침투</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:14px;font-weight:600;white-space:nowrap;">유튜브 조회</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:14px;font-weight:600;white-space:nowrap;">콘텐츠 제작</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:14px;font-weight:600;white-space:nowrap;">인플루언서 시딩</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:14px;font-weight:600;white-space:nowrap;">블로그</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:14px;font-weight:600;white-space:nowrap;">CPA</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:14px;font-weight:600;white-space:nowrap;">플레이스</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:14px;font-weight:600;white-space:nowrap;">채널 관리</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Process / HOW WE WORK ── -->
+<section id="process" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,5vw,40px) 0;">
+  <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.24em;color:var(--accent);margin-bottom:14px;">HOW WE WORK</div>
+  <h2 style="margin:0 0 40px;font-family:var(--font-kr);font-weight:800;font-size:clamp(28px,4.4vw,52px);line-height:1.12;letter-spacing:-.02em;">상담부터 리포트까지 <span style="color:var(--accent);">6단계</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;">
+    <div style="padding:24px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--font-disp);font-weight:700;margin-bottom:16px;">1</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:6px;">1차 상담</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">고민과 목표 파악</div>
+    </div>
+    <div style="padding:24px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--font-disp);font-weight:700;margin-bottom:16px;">2</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:6px;">계정 분석</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">데이터·계정 진단</div>
+    </div>
+    <div style="padding:24px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--font-disp);font-weight:700;margin-bottom:16px;">3</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:6px;">2차 상담</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">전략 제안·방향 수립</div>
+    </div>
+    <div style="padding:24px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--font-disp);font-weight:700;margin-bottom:16px;">4</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:6px;">이관 및 셋팅</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">세팅·운영 이관</div>
+    </div>
+    <div style="padding:24px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--font-disp);font-weight:700;margin-bottom:16px;">5</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:6px;">광고 개선</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">지속 최적화 진행</div>
+    </div>
+    <div style="padding:24px 22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--panel);">
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--font-disp);font-weight:700;margin-bottom:16px;">6</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:6px;">점검·리포트</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5;">성과 점검·인사이트 공유</div>
+    </div>
+  </div>
+  <div style="margin-top:48px;">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">운영 경험 산업군</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">식품</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">유아</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">뷰티</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">애견</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">의류</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">건기식</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">여행</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">창업</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">법률</span>
+      <span style="padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:14px;font-weight:600;">커머스</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── All Media ── -->
+<section id="medialist" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,5vw,40px) 0;">
+  <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.24em;color:var(--accent);margin-bottom:14px;">ALL MEDIA</div>
+  <h2 style="margin:0 0 8px;font-family:var(--font-kr);font-weight:800;font-size:clamp(28px,4.4vw,52px);line-height:1.12;letter-spacing:-.02em;">운영 가능 <span style="color:var(--accent);">매체</span></h2>
+  <p style="margin:0 0 40px;max-width:52ch;color:var(--muted);font-size:16px;line-height:1.6;">검색·쇼핑·디스플레이·동영상·네이티브·리타겟팅까지, 매체별 역할을 나누어 하나의 퍼널로 설계합니다.</p>
+  <div style="display:flex;flex-direction:column;gap:clamp(22px,3vw,32px);">
+    <!-- CORE -->
+    <div style="border-top:1px solid var(--border);padding-top:22px;">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+        <span style="font-family:var(--font-label);font-size:11px;letter-spacing:.18em;color:var(--accent);">CORE</span>
+        <span style="font-size:19px;font-weight:700;">코어 운영 매체</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">네이버 ALL</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">카카오 ALL</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">스마트스토어 ALL</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">구글 ALL</span>
+      </div>
+    </div>
+    <!-- PERFORMANCE · SOCIAL · VIDEO -->
+    <div style="border-top:1px solid var(--border);padding-top:22px;">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+        <span style="font-family:var(--font-label);font-size:11px;letter-spacing:.18em;color:var(--accent);">PERFORMANCE · SOCIAL · VIDEO</span>
+        <span style="font-size:19px;font-weight:700;">퍼포먼스 · 소셜 · 영상</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">Meta</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">TikTok</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">YouTube</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">LinkedIn</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">X (트위터)</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">토스애즈</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">당근</span>
+      </div>
+    </div>
+    <!-- NATIVE · RETARGETING · ADN -->
+    <div style="border-top:1px solid var(--border);padding-top:22px;">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+        <span style="font-family:var(--font-label);font-size:11px;letter-spacing:.18em;color:var(--accent);">NATIVE · RETARGETING · ADN</span>
+        <span style="font-size:19px;font-weight:700;">네이티브 · 리타겟팅 · ADN</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">Criteo</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">Dable</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">Taboola</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">WiderPlanet</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">Mobon</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">애드태그</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">아크로스</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">Aisum</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">Cauly</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">TNK Factory</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">Buzzvil</span>
+      </div>
+    </div>
+    <!-- COMMERCE · COMMUNITY -->
+    <div style="border-top:1px solid var(--border);padding-top:22px;">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+        <span style="font-family:var(--font-label);font-size:11px;letter-spacing:.18em;color:var(--accent);">COMMERCE · COMMUNITY</span>
+        <span style="font-size:19px;font-weight:700;">커머스 · 커뮤니티 · 기타 확장</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">G마켓·옥션</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">PAYCO</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">에브리타임</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">캠퍼스픽</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">핑크러스</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">홈플탭</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid var(--border-strong);background:var(--chip-bg);font-size:15px;font-weight:600;white-space:nowrap;">언론홍보</span>
+      </div>
+    </div>
+    <!-- EXECUTION -->
+    <div style="border-top:1px solid var(--border);padding-top:22px;">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+        <span style="font-family:var(--font-label);font-size:11px;letter-spacing:.18em;color:var(--accent2);">EXECUTION</span>
+        <span style="font-size:19px;font-weight:700;">운영 가능 실행</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:15px;font-weight:600;white-space:nowrap;">카페 침투</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:15px;font-weight:600;white-space:nowrap;">유튜브 조회</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:15px;font-weight:600;white-space:nowrap;">콘텐츠 제작</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:15px;font-weight:600;white-space:nowrap;">인플루언서 시딩</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:15px;font-weight:600;white-space:nowrap;">블로그</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:15px;font-weight:600;white-space:nowrap;">CPA</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:15px;font-weight:600;white-space:nowrap;">플레이스</span>
+        <span style="padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border-strong));background:color-mix(in srgb,var(--accent2) 12%,transparent);font-size:15px;font-weight:600;white-space:nowrap;">채널 관리</span>
+      </div>
+    </div>
+  </div>
+  <p style="margin:26px 0 0;font-size:13px;color:var(--muted);">* 카드로 소개한 8개 매체 외에도 30+ 채널을 목적·예산·업종 특성에 맞게 유연하게 제안·운영합니다.</p>
+</section>
+
+<!-- ── CTA / Contact ── -->
+<section style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,5vw,40px) clamp(80px,10vw,120px);">
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(32px,5vw,56px);border:1px solid var(--border-strong);border-radius:var(--r-lg);background:linear-gradient(135deg,var(--panel-strong),var(--panel));overflow:hidden;">
+    <div>
+      <div style="font-family:var(--font-label);font-size:12px;letter-spacing:.24em;color:var(--accent);margin-bottom:16px;">LET'S TALK</div>
+      <h2 style="margin:0 0 16px;font-family:var(--font-kr);font-weight:800;font-size:clamp(28px,4.2vw,48px);line-height:1.1;letter-spacing:-.02em;">광고 구조부터<br>먼저 점검해보세요.</h2>
+      <p style="margin:0 0 28px;color:var(--muted);font-size:16px;line-height:1.6;">데이터 진단부터 매체 전략, 리포트까지 실무형으로 제안드립니다.</p>
+      <a href="https://pf.kakao.com/_kXxmQn" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding:16px 30px;border-radius:999px;background:var(--accent-grad);color:#0a0a12;font-weight:700;font-size:16px;box-shadow:var(--headline-glow);">카카오톡 채널로 문의하기 →</a>
+      <div style="margin-top:24px;font-size:14px;color:var(--muted);">강석환 차장 · 진짜마케팅 Senior Manager.PRO · 부산</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px;border-radius:var(--r-md);background:#fff;">
+      <img src="assets/kakao-qr.png" alt="카카오 채널 QR" style="width:140px;height:140px;image-rendering:pixelated;">
+      <div style="font-size:13px;font-weight:700;color:#111;">카카오 채널 추가</div>
+      <div style="font-family:var(--font-label);font-size:11px;letter-spacing:.1em;color:#666;">SCAN TO CHAT</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer style="position:relative;z-index:1;border-top:1px solid var(--border);padding:40px clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+  <div style="display:flex;align-items:center;gap:14px;">
+    <span style="display:flex;flex-direction:column;line-height:1.2;">
+      <span style="font-family:var(--font-disp);font-weight:700;font-size:18px;">픽셀리온 <span style="color:var(--muted);font-weight:500;font-size:13px;">PIXELION</span></span>
+      <span style="font-family:var(--font-label);font-size:10px;letter-spacing:.24em;color:var(--muted);margin-top:4px;">ONLINE ADVERTISING AGENCY · 진짜마케팅</span>
+    </span>
+  </div>
+  <div style="font-size:12px;color:var(--muted);">© 2026 픽셀리온 PIXELION. All rights reserved.</div>
+</footer>
+
+
+</div><!-- #root -->
+
+<script>
+(function(){
+  const CARD_DATA = [
+    {key:'content',      name:'CONTENT LAB',    img:'assets/cards/content.png',      color:'#A855F7'},
+    {key:'cafe',         name:'CAFE BOOST',      img:'assets/cards/cafe.png',         color:'#FF7E36'},
+    {key:'seeding',      name:'SEEDING',         img:'assets/cards/seeding.png',      color:'#FF2D7E'},
+    {key:'cpamix',       name:'CPA MIX',         img:'assets/cards/cpamix.png',       color:'#B8C0CC'},
+    {key:'criteo',       name:'CRITEO',          img:'assets/cards/criteo.png',       color:'#A855F7'},
+    {key:'shoppinglive', name:'SHOPPING LIVE',   img:'assets/cards/shoppinglive.png', color:'#FF2D55'},
+    {key:'naver',        name:'NAVER',           img:'assets/cards/naver.png',        color:'#03C75A'},
+    {key:'meta',         name:'META',            img:'assets/cards/meta.png',         color:'#7C5CFF'},
+    {key:'google',       name:'GOOGLE',          img:'assets/cards/google.png',       color:'#4285F4'},
+    {key:'karrot',       name:'KARROT',          img:'assets/cards/karrot.png',       color:'#FF7E36'},
+    {key:'place',        name:'PLACE',           img:'assets/cards/place.png',        color:'#3B82F6'},
+    {key:'channel',      name:'CHANNEL',         img:'assets/cards/channel.png',      color:'#22D3EE'},
+    {key:'kakao',        name:'KAKAO',           img:'assets/cards/kakao.png',        color:'#FEE500'},
+  ];
+
+  const N = CARD_DATA.length;
+  let cur = (N - 1) / 2;
+  let target = cur;
+
+  const carousel = document.getElementById('carousel');
+  CARD_DATA.forEach((card, i) => {
+    const div = document.createElement('div');
+    div.dataset.card = '';
+    div.dataset.index = String(i);
+    div.style.cssText = 'position:absolute;left:50%;top:46%;width:clamp(178px,18vw,258px);transform:translate(-50%,-50%);transform-style:preserve-3d;backface-visibility:hidden;cursor:pointer;will-change:transform;';
+    div.style.setProperty('--c', card.color);
+    const img = document.createElement('img');
+    img.alt = card.name;
+    img.src = card.img;
+    img.style.cssText = 'width:100%;display:block;border-radius:22px;border:1px solid var(--border);box-shadow:0 30px 70px rgba(0,0,0,.62),0 0 var(--card-glow) color-mix(in srgb,var(--c,var(--accent)) 58%,transparent);';
+    div.appendChild(img);
+    carousel.appendChild(div);
+  });
+
+  const PARAMS = {sp:104, ry:13, dz:86, dyLin:5, curve:7.5, sc:0.052};
+
+  function layout() {
+    carousel.querySelectorAll('[data-card]').forEach((node, i) => {
+      const d = i - cur, ad = Math.abs(d);
+      const tx = d*PARAMS.sp, ty = ad*ad*PARAMS.curve + ad*PARAMS.dyLin, tz = -ad*PARAMS.dz, ry = -d*PARAMS.ry;
+      const sc = Math.max(0.58, 1 - ad*PARAMS.sc);
+      const op = Math.max(0.22, 1 - ad*0.14);
+      node.style.transform = `translate(-50%,-50%) translateX(${tx}px) translateY(${ty}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${sc})`;
+      node.style.zIndex = String(200 - Math.round(ad*10));
+      node.style.opacity = String(op);
+    });
+  }
+
+  function tick() { cur += (target - cur) * 0.09; layout(); requestAnimationFrame(tick); }
+  tick();
+
+  const heroArea = document.getElementById('hero-area');
+  heroArea.addEventListener('mousemove', e => {
+    const r = heroArea.getBoundingClientRect();
+    let nx = (e.clientX - r.left) / r.width;
+    nx = Math.max(0, Math.min(1, nx));
+    target = nx * (N - 1);
+  });
+  heroArea.addEventListener('mouseleave', () => { target = (N - 1) / 2; });
+  carousel.addEventListener('click', e => {
+    const el = e.target.closest('[data-card]');
+    if (el) target = parseInt(el.dataset.index, 10);
+  });
+  document.getElementById('btn-prev').addEventListener('click', () => {
+    target = Math.max(0, Math.min(N-1, Math.round(target)-1));
+  });
+  document.getElementById('btn-next').addEventListener('click', () => {
+    target = Math.max(0, Math.min(N-1, Math.round(target)+1));
+  });
+})();
+</script>
+</body>
+</html>
